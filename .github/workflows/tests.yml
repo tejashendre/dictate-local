@@ -1,0 +1,34 @@
+name: tests
+
+# The 11 suites that need no speech model. The other nine decode real audio on
+# the GPU, so they run on the laptop with Run-Tests.cmd.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install "faster-whisper>=1.2.1" "sounddevice>=0.5.6" keyboard "numpy>=2.0" pystray Pillow sv-ttk
+      - name: Run the suites
+        shell: bash
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          failed=""
+          for name in baseline commands fuzzy mining overlay palette polish quality_gate settings silence tray; do
+            echo "--- $name"
+            python "tests/test_$name.py" || failed="$failed $name"
+          done
+          test -z "$failed" || { echo "failed:$failed"; exit 1; }

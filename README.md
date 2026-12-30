@@ -1,5 +1,7 @@
 # Dictate Local
 
+[![tests](https://github.com/tejashendre/dictate-local/actions/workflows/tests.yml/badge.svg)](https://github.com/tejashendre/dictate-local/actions/workflows/tests.yml)
+
 **Offline speech-to-text for Windows. Runs on a 4 GB laptop GPU, types into any application, and never touches the network after the model downloads.**
 
 Press F9, talk, press F9 again, and the words appear where your cursor already is, in a browser, an IDE, a Word document, a Slack box. No quota, no subscription, no audio leaving the machine.
